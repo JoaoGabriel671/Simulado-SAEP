@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="login.css">
+  
+  <title>Login</title>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- LOGIN -->
+<div id="loginBox">
+  <h2>Login</h2>
+
+  <form onsubmit="login(event)">
+    <label>Email</label>
+    <input id="loginEmail" type="email" placeholder="Email" required>
+
+    <label>Senha</label>
+    <input id="loginSenha" type="password" placeholder="Senha" required>
+
+    <button type="submit">Entrar</button>
+  </form>
+</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

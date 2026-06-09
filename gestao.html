@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="gestao.css">
+<title>Gestão de Estoque</title>
+</head>
+<body>
+    <header>
+    <h1>Gestão de Estoque 📦</h1>
+    <h2 id="usuariologado1" style="color:white"></h2>
+<nav>
+<button onclick="showSection('gerenciar')">Gerenciar Produtos</button>
+<button onclick="showSection('cadastro-produto')">Cadastro de Produtos</button>
+<button onclick="showSection('movimentacao')">Movimentação</button>
+<button onclick="logout()">Logout</button>
+</nav>
+</header>
+
+<main>
+    <!-- GERENCIAR -->
+<section id="gerenciar">
+<h2>Produtos 📋</h2>
+<div class="kanban">
+
+            <!-- ESTOQUE OK -->
+<div class="coluna" id="col-ok">
+<h3>Estoque OK ✅</h3>
+<div class="cards" id="cards-ok">
+</div>
+</div>
+
+            <!-- BAIXO -->
+<div class="coluna" id="col-baixo">
+<h3>Estoque Baixo ⚠️</h3>
+<div class="cards" id="cards-baixo">
+</div>
+</div>
+
+            <!-- ESGOTADO -->
+<div class="coluna" id="col-esgotado">
+<h3>Esgotado ❌</h3>
+<div class="cards" id="cards-esgotado">
+</div>
+</div>
+</div>
+</section>
+
+    <!-- CADASTRO -->
+    <section id="cadastro-produto" style="display:none;">
+
+    <h2>Cadastro de Produtos 📝</h2>
+
+    <div style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;">
+
+        <form id="form-produto" style="flex: 1; min-width: 300px; background: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #ddd;">
+            <input type="hidden" id="produto-id">
+            <label>Nome:</label>
+            <input type="text" id="nome" required style="width: 100%; margin-bottom: 10px;">
+            <label>Categoria:</label>
+            <input type="text" id="categoria" required style="width: 100%; margin-bottom: 10px;">
+            <label>Modelo:</label>
+            <input type="text" id="modelo" style="width: 100%; margin-bottom: 10px;">
+            <label>Tamanho:</label>
+            <input type="text" id="tamanho" style="width: 100%; margin-bottom: 10px;">
+            <label>Quantidade:</label>
+            <input type="number" id="quantidade" required style="width: 100%; margin-bottom: 10px;">
+            <label>Estoque Mínimo:</label>
+            <input type="number" id="estoquemin" required style="width: 100%; margin-bottom: 10px;">
+            <label>Data Cadastro:</label>
+            <input type="date" id="data_cadastro" required style="width: 100%; margin-bottom: 15px;">
+            <br>
+
+            <button type="submit" class="btn-primary" style="width: 100%;">
+                Salvar Produto
+            </button>
+        </form>
+
+        <div class="lista-cadastro-container" style="flex: 2; min-width: 400px;">
+    <h3 style="margin-top: 0;">Produtos Cadastrados</h3>
+    
+    <div style="margin-bottom: 15px;">
+        <input type="text" id="campo-busca" oninput="filtrarProdutos()" placeholder="🔍 Buscar por nome ou categoria..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;">
+    </div>
+
+    <table border="1" style="width: 100%; border-collapse: collapse; text-align: left; background: white;">
+        <thead>
+            <tr style="background-color: #f2f2f2; color: #333;">
+                <th style="padding: 8px;">Nome</th>
+                <th style="padding: 8px;">Categoria</th>
+                <th style="padding: 8px;">Qtd</th>
+                <th style="padding: 8px;">Ações</th>
+            </tr>
+        </thead>
+        <tbody id="corpo-tabela-cadastro">
+            </tbody>
+    </table>
+</div>
+
+    </div> </section>
+
+    <!-- MOVIMENTAÇÃO -->
+
+    <section id="movimentacao" style="display:none;">
+        <h2>Movimentação de Estoque 🔄</h2>
+        <form id="form-movimentacao">
+            <label>Produto:</label>
+            <select id="produtoMov"></select>
+            <label>Tipo:</label>
+            <select id="tipoMov">
+                <option value="entrada">
+                    Entrada
+                </option>
+                <option value="saida">
+                    Saída
+                </option>
+            </select>
+            <label>Quantidade:</label>
+            <input type="number" id="quantidadeMov">
+            <label>Data:</label>
+            <input type="date" id="dataMov">
+            <br>
+            <button type="submit" class="btn-primary">
+                Movimentar
+            </button>
+        </form>
+    </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
